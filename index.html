@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keeta Fleet Pro — SSE Al Ain Head Office</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════ LOGIN ═══════════════ */
+.login-page{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#0a001f 0%,#1a0540 30%,#2d0a5e 60%,#4f1787 100%);display:flex;align-items:center;justify-content:center;min-height:100vh;}
+.login-page::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,204,0,.06),transparent 70%);top:-100px;left:-100px;pointer-events:none;}
+.login-page::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(108,34,166,.08),transparent 70%);bottom:-100px;right:-100px;pointer-events:none;}
+.login-card{position:relative;z-index:2;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:32px 28px;width:100%;max-width:420px;margin:20px;box-shadow:0 25px 60px rgba(0,0,0,.5);backdrop-filter:blur(20px);}
+.lc-brand{text-align:center;margin-bottom:24px;}
+.lc-logo{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#ffcc00,#ff9500);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#1a0540;margin:0 auto 10px;box-shadow:0 6px 20px rgba(255,204,0,.4);}
+.lc-brand h1{font-size:19px;font-weight:900;color:#fff;letter-spacing:.5px;}
+.lc-brand p{font-size:11px;color:#c4b5fd;margin-top:3px;}
+.sse-tag{display:inline-block;margin-top:8px;background:linear-gradient(135deg,rgba(255,204,0,.2),rgba(255,149,0,.15));border:1px solid rgba(255,204,0,.3);color:#ffcc00;padding:4px 14px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.5px;}
+.poc-sel-lbl{font-size:10px;font-weight:800;color:#a78bfa;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;text-align:center;}
+.poc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:16px;}
+.poc-chip{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 5px;border-radius:12px;cursor:pointer;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);transition:all .22s;}
+.poc-chip:hover{background:rgba(255,204,0,.1);border-color:rgba(255,204,0,.35);transform:translateY(-2px);}
+.poc-chip.sel{background:rgba(255,204,0,.15);border-color:#ffcc00;box-shadow:0 0 0 2px rgba(255,204,0,.25);}
+.poc-chip-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#4f1787,#6c22a6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;border:2px solid rgba(255,255,255,.2);overflow:hidden;flex-shrink:0;transition:border-color .22s;}
+.poc-chip.sel .poc-chip-av{border-color:#ffcc00;}
+.poc-chip-av img{width:100%;height:100%;object-fit:cover;}
+.poc-chip-name{font-size:9px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.2;}
+.poc-chip-city{font-size:8px;color:#a78bfa;font-weight:600;}
+.poc-chip.hod-chip{grid-column:1/-1;flex-direction:row;gap:10px;padding:11px 14px;background:linear-gradient(135deg,rgba(255,204,0,.1),rgba(255,149,0,.08));border-color:rgba(255,204,0,.25);}
+.poc-chip.hod-chip .poc-chip-av{width:42px;height:42px;}
+.hod-chip-info{text-align:left;}
+.hod-chip-info .n{font-size:13px;font-weight:800;color:#fff;}
+.hod-chip-info .r{background:linear-gradient(135deg,#ffcc00,#ff9500);color:#1a0540;padding:2px 8px;border-radius:10px;font-size:8px;font-weight:900;display:inline-block;margin-top:3px;}
+.hod-chip-info .d{font-size:9px;color:#c4b5fd;margin-top:2px;}
+.sel-prev{display:none;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 12px;margin-bottom:10px;}
+.sel-prev.show{display:flex;}
+.sp-av{width:34px;height:34px;border-radius:50%;border:2px solid #ffcc00;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,#4f1787,#6c22a6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;}
+.sp-av img{width:100%;height:100%;object-fit:cover;}
+.sp-info h4{font-size:12px;font-weight:800;color:#fff;}
+.sp-info p{font-size:9px;color:#c4b5fd;}
+.upload-row{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.2);border-radius:9px;padding:8px 11px;margin-bottom:10px;cursor:pointer;transition:all .2s;font-size:11px;color:#c4b5fd;font-weight:600;}
+.upload-row:hover{border-color:rgba(255,204,0,.4);color:#ffcc00;}
+.upload-row.show{display:flex;}
+.upload-row input{display:none;}
+.pin-grp{position:relative;margin-bottom:10px;}
+.pin-grp input{width:100%;padding:12px 42px 12px 14px;border-radius:11px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;font-size:18px;font-weight:700;outline:none;letter-spacing:6px;transition:border-color .2s;}
+.pin-grp input::placeholder{letter-spacing:normal;font-size:13px;font-weight:400;color:#a78bfa;}
+.pin-grp input:focus{border-color:#ffcc00;}
+.pin-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#a78bfa;cursor:pointer;font-size:18px;}
+.login-err{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#fca5a5;margin-bottom:10px;display:none;text-align:center;}
+.login-err.show{display:block;}
+.login-btn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,#ffcc00,#ff9500);color:#1a0540;font-size:14px;font-weight:900;cursor:pointer;transition:all .22s;letter-spacing:.3px;}
+.login-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,204,0,.4);}
+.login-btn:disabled{opacity:.45;cursor:not-allowed;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ═══════════════ MAIN APP ═══════════════ */
+:root{--primary:#4f1787;--pd:#2d0a5e;--pl:#6c22a6;--acc:#ffcc00;--acc2:#ff9500;--bg:#f0f2f7;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--info:#3b82f6;--wa:#25D366;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif;}
+body{background:var(--bg);color:var(--text);}
+.app-wrap{display:none;flex-direction:column;height:100vh;overflow:hidden;}
+.app-wrap.show{display:flex;}
+
+/* TOPBAR */
+.topbar{background:linear-gradient(135deg,#0a001f,#2d0a5e,#4f1787,#6c22a6);padding:0 20px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 25px rgba(79,23,135,.5);flex-shrink:0;height:56px;}
+.tb-logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#1a0540;flex-shrink:0;}
+.tb-brand h1{font-size:13px;font-weight:900;color:#fff;white-space:nowrap;}
+.tb-brand p{font-size:8px;color:#c4b5fd;}
+.tb-sep{width:1px;height:28px;background:rgba(255,255,255,.15);}
+.tb-badge{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0540;padding:3px 10px;border-radius:20px;font-size:8px;font-weight:900;white-space:nowrap;}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:7px;}
+.sync-pill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:4px 10px;font-size:10px;color:#fff;font-weight:700;}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:blink 1.5s infinite;flex-shrink:0;}
+.sync-dot.syncing{background:var(--warn);}
+.sync-dot.err{background:var(--bad);animation:none;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.sync-timer{color:var(--acc);font-weight:800;font-size:10px;}
+.tb-btn{border:none;padding:5px 11px;border-radius:8px;font-size:10px;font-weight:800;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px;white-space:nowrap;}
+.tb-btn:hover{transform:translateY(-1px);}
+.btn-poc-tb{background:linear-gradient(135deg,#128C7E,var(--wa));color:#fff;}
+.btn-hod-tb{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0540;}
+.btn-rep-tb{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;}
+.btn-logout{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2);}
+.cur-user-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:3px 10px 3px 3px;}
+.cur-user-av{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--acc);flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,#4f1787,#6c22a6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:800;}
+.cur-user-av img{width:100%;height:100%;object-fit:cover;}
+.cur-user-name{font-size:10px;font-weight:700;color:#fff;}
+.cur-user-role{font-size:8px;color:#c4b5fd;}
+.tb-time .tt{font-size:11px;font-weight:800;color:var(--acc);}
+.tb-time .td{font-size:8px;color:#c4b5fd;}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden;}
+
+/* SIDEBAR */
+aside{width:250px;flex-shrink:0;background:linear-gradient(175deg,#1a0540,#3b0f6e,#4f1787,#6c22a6);display:flex;flex-direction:column;overflow-y:auto;box-shadow:4px 0 20px rgba(79,23,135,.4);}
+.sb-admin{padding:11px 11px 9px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-admin-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:10px;display:flex;align-items:center;gap:9px;}
+.sb-av-wrap{position:relative;flex-shrink:0;}
+.sb-av{width:42px;height:42px;border-radius:50%;border:2px solid var(--acc);flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,#4f1787,#6c22a6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;}
+.sb-av img{width:100%;height:100%;object-fit:cover;}
+.av-edit{position:absolute;bottom:-2px;right:-2px;width:15px;height:15px;background:var(--acc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;cursor:pointer;border:1.5px solid #3b0f6e;overflow:hidden;}
+.av-edit input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;}
+.sb-info h3{font-size:11px;font-weight:800;color:#fff;}
+.sb-role{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0540;padding:2px 7px;border-radius:20px;font-size:7px;font-weight:900;display:inline-block;margin-top:2px;}
+.sb-dept{font-size:8px;color:#c4b5fd;margin-top:2px;}
+.sb-sync{padding:7px 11px;}
+.sb-sync-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:7px 9px;}
+.sb-sync-row{display:flex;align-items:center;gap:5px;font-size:9px;color:#c4b5fd;font-weight:600;}
+.sb-timer{margin-left:auto;font-size:10px;font-weight:800;color:var(--acc);}
+.sb-prog{height:3px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:5px;overflow:hidden;}
+.sb-bar{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 1s linear;}
+.nav-title{font-size:8px;font-weight:800;color:#7c3aed;text-transform:uppercase;letter-spacing:1.5px;padding:9px 11px 3px;}
+.nav-links{list-style:none;padding:0 7px;}
+.nav-links li a{display:flex;align-items:center;gap:7px;color:#c4b5fd;text-decoration:none;padding:7px 9px;border-radius:9px;font-weight:600;font-size:11px;transition:all .2s;cursor:pointer;margin-bottom:2px;}
+.nav-links li a:hover{background:rgba(255,255,255,.1);color:#fff;}
+.nav-links li.active a{background:linear-gradient(135deg,rgba(255,204,0,.15),rgba(255,149,0,.1));color:#fff;border:1px solid rgba(255,204,0,.25);font-weight:700;}
+.nav-count{margin-left:auto;background:rgba(255,255,255,.12);padding:2px 6px;border-radius:10px;font-size:9px;font-weight:800;color:var(--acc);}
+.sb-footer{padding:9px 11px;border-top:1px solid rgba(255,255,255,.08);font-size:8px;color:#7c3aed;text-align:center;margin-top:auto;}
+.sb-footer strong{color:var(--acc);}
+
+/* MAIN */
+main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.stats-strip{display:flex;gap:9px;padding:11px 16px;background:#fff;border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto;}
+.scard{background:var(--bg);border-radius:11px;padding:9px 13px;border:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0;min-width:125px;cursor:default;transition:all .2s;}
+.scard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08);}
+.scard-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.scard.c1 .scard-icon{background:linear-gradient(135deg,var(--primary),var(--pl));}
+.scard.c2 .scard-icon{background:linear-gradient(135deg,#059669,#10b981);}
+.scard.c3 .scard-icon{background:linear-gradient(135deg,#d97706,#f59e0b);}
+.scard.c4 .scard-icon{background:linear-gradient(135deg,#dc2626,#ef4444);}
+.scard.c5 .scard-icon{background:linear-gradient(135deg,#2563eb,#3b82f6);}
+.scard.c6 .scard-icon{background:linear-gradient(135deg,#0891b2,#06b6d4);}
+.scard-val{font-size:18px;font-weight:900;line-height:1;}
+.scard-lbl{font-size:8px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-top:2px;}
+.content{flex:1;overflow-y:auto;padding:13px 16px;}
+.panel{background:#fff;border-radius:13px;padding:14px 16px;border:1px solid var(--border);margin-bottom:13px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+.panel-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.panel-hdr h3{font-size:12px;font-weight:800;color:var(--pd);display:flex;align-items:center;gap:6px;}
+.tbl-wrap{overflow-x:auto;border-radius:9px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;white-space:nowrap;}
+th{background:linear-gradient(135deg,#f8fafc,#f1f5f9);color:var(--muted);font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;padding:9px 10px;font-weight:800;border-bottom:2px solid var(--border);}
+td{padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:11.5px;vertical-align:middle;}
+tr:hover td{background:#faf5ff;}
+tr:last-child td{border-bottom:none;}
+.badge{padding:3px 7px;border-radius:20px;font-weight:800;font-size:9px;display:inline-flex;align-items:center;gap:2px;white-space:nowrap;}
+.b-ok{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;}
+.b-warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;}
+.b-bad{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}
+.b-info{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;}
+.b-purple{background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe;}
+.pill{padding:2px 8px;border-radius:20px;font-size:9px;font-weight:800;}
+.pill-purple{background:linear-gradient(135deg,var(--primary),var(--pl));color:#fff;}
+.pill-gold{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0540;}
+.pill-green{background:linear-gradient(135deg,#059669,#10b981);color:#fff;}
+.btn{border:none;padding:6px 12px;border-radius:9px;font-weight:800;cursor:pointer;font-size:11px;transition:all .2s;display:inline-flex;align-items:center;gap:5px;}
+.btn:hover{transform:translateY(-1px);}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--pl));color:#fff;}
+.btn-success{background:linear-gradient(135deg,#059669,#10b981);color:#fff;}
+.btn-danger{background:#fee2e2;color:#dc2626;border:1px solid #fecaca;}
+.btn-danger:hover{background:var(--bad);color:#fff;border-color:var(--bad);}
+.btn-warn{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;}
+.btn-wa{background:linear-gradient(135deg,#128C7E,var(--wa));color:#fff;}
+.btn-sm{padding:3px 7px;font-size:9px;border-radius:7px;}
+.btn-gold{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0540;font-weight:900;}
+.matrix-table th{background:linear-gradient(135deg,var(--acc),var(--acc2)) !important;color:#1a0540 !important;text-align:center;}
+.matrix-table td{text-align:center;border:1px solid var(--border);}
+.matrix-table td:first-child{font-weight:700;text-align:left;background:#f8fafc;font-size:10px;}
+.matrix-table tbody tr:last-child td{background:#fef9c3 !important;font-weight:900;border-top:2px solid var(--acc);}
+.rider-cell{display:flex;align-items:center;gap:6px;}
+.rider-av{width:24px;height:24px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--primary),var(--pl));display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:800;}
+.wa-link{background:linear-gradient(135deg,#128C7E,var(--wa));color:#fff;border:none;padding:2px 6px;border-radius:6px;cursor:pointer;font-size:9px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:2px;transition:all .2s;}
+.wa-link:hover{transform:translateY(-1px);}
+.loading-row{display:flex;align-items:center;justify-content:center;gap:10px;padding:25px;font-weight:700;color:var(--primary);}
+.spinner{width:16px;height:16px;border:3px solid #e2e8f0;border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.score-ring{width:48px;height:48px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;border:3px solid;}
+.score-ring .sv{font-size:13px;line-height:1;}
+.score-ring .sl{font-size:7px;font-weight:700;opacity:.8;}
+.sc-a{border-color:#10b981;background:#d1fae5;color:#065f46;}
+.sc-b{border-color:#f59e0b;background:#fef3c7;color:#92400e;}
+.sc-c{border-color:#ef4444;background:#fee2e2;color:#991b1b;}
+.poc-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);margin-bottom:5px;cursor:pointer;transition:all .2s;}
+.poc-row:hover{background:#f3e8ff;border-color:#d8b4fe;transform:translateX(3px);}
+.poc-av-lb{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;flex-shrink:0;background:linear-gradient(135deg,var(--primary),var(--pl));overflow:hidden;border:2px solid var(--pl);}
+.poc-av-lb img{width:100%;height:100%;object-fit:cover;}
+.rank-badge{width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;flex-shrink:0;}
+.rank-1{background:linear-gradient(135deg,#ffd700,#ffb700);color:#5c3d00;}
+.rank-2{background:linear-gradient(135deg,#c0c0c0,#a0a0a0);color:#333;}
+.rank-3{background:linear-gradient(135deg,#cd7f32,#a0522d);color:#fff;}
+.rank-n{background:#f1f5f9;color:var(--muted);}
+.prog-wrap{height:5px;background:#f1f5f9;border-radius:6px;overflow:hidden;}
+.prog-bar{height:100%;border-radius:6px;transition:width .8s ease;}
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(10,0,31,.8);z-index:500;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(6px);}
+.modal-ov.open{display:flex;}
+.modal{background:#fff;border-radius:20px;width:100%;overflow:hidden;display:flex;flex-direction:column;max-height:92vh;box-shadow:0 20px 70px rgba(0,0,0,.4);}
+.modal-sm{max-width:440px;}.modal-md{max-width:640px;}.modal-lg{max-width:950px;}
+.modal-head{background:linear-gradient(135deg,#1a0540,#3b0f6e,#4f1787);padding:14px 19px;display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.modal-head h2{font-size:13px;font-weight:900;color:#fff;flex:1;}
+.modal-head p{font-size:9px;color:#c4b5fd;margin-top:1px;}
+.modal-head-icon{font-size:20px;flex-shrink:0;}
+.modal-close{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.modal-close:hover{background:rgba(255,255,255,.3);}
+.modal-body{padding:17px 19px;overflow-y:auto;flex:1;}
+.modal-foot{padding:11px 19px;border-top:1px solid var(--border);display:flex;gap:7px;justify-content:flex-end;flex-shrink:0;flex-wrap:wrap;}
+.fg{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;}
+.fg label{font-size:8.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.fg input,.fg select,.fg textarea{padding:7px 10px;border-radius:8px;border:1.5px solid var(--border);font-size:12px;outline:none;transition:border-color .2s;background:#fff;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--pl);}
+.fg textarea{resize:vertical;min-height:60px;}
+.toast{position:fixed;bottom:16px;right:16px;padding:9px 14px;border-radius:10px;font-size:11px;font-weight:700;color:#fff;z-index:9999;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;display:flex;align-items:center;gap:6px;max-width:290px;box-shadow:0 8px 25px rgba(0,0,0,.2);}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast.s{background:linear-gradient(135deg,#059669,#10b981);}
+.toast.e{background:linear-gradient(135deg,#dc2626,#ef4444);}
+.toast.i{background:linear-gradient(135deg,#2563eb,#3b82f6);}
+.toast.w{background:linear-gradient(135deg,#d97706,#f59e0b);}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:#f1f5f9;}
+::-webkit-scrollbar-thumb{background:#d8b4fe;border-radius:5px;}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN PAGE ══════════ -->
+<div class="login-page" id="loginPage">
+  <div class="login-card">
+    <div class="lc-brand">
+      <div class="lc-logo">K</div>
+      <h1>KEETA FLEET PRO</h1>
+      <p>Fleet Management Dashboard</p>
+      <div class="sse-tag">⭐ SUPER STAR EXPRESS DELIVERY LLC</div>
+    </div>
+
+    <div class="poc-sel-lbl">👆 Select Your Profile to Login</div>
+    <div class="poc-grid" id="pocGrid"></div>
+
+    <div class="sel-prev" id="selPrev">
+      <div class="sp-av" id="spAv"></div>
+      <div class="sp-info"><h4 id="spName">—</h4><p id="spRole">—</p></div>
+    </div>
+
+    <label class="upload-row" id="uploadRow">
+      📸 Upload / Change Your Photo
+      <input type="file" accept="image/*" id="loginPhotoInput" onchange="handleLoginPhoto(event)">
+    </label>
+
+    <div class="pin-grp">
+      <input type="password" id="pinInput" placeholder="Enter your PIN..."
+        maxlength="10" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="pin-eye" onclick="togglePin()">👁</button>
+    </div>
+    <div class="login-err" id="loginErr">❌ Wrong PIN! Access denied.</div>
+    <button class="login-btn" id="loginBtn" onclick="doLogin()" disabled>
+      🔐 Login to Dashboard
+    </button>
+  </div>
+</div>
+
+<!-- ══════════ MAIN APP ══════════ -->
+<div class="app-wrap" id="appWrap">
+
+<div class="topbar">
+<div class="tb-logo">K</div>
+<div class="tb-brand">
+  <h1>⭐ SUPER STAR EXPRESS DELIVERY LLC</h1>
+  <p>Keeta Fleet Management — Al Ain HO</p>
+</div>
+    <div class="tb-sep"></div>
+    <span class="tb-badge" id="tbBadge">HOD</span>
+    <div class="tb-right">
+      <div class="sync-pill">
+        <div class="sync-dot" id="hSyncDot"></div>
+        <span id="hSyncText">Live</span>
+        <span class="sync-timer" id="hSyncTimer">15s</span>
+      </div>
+      <div class="cur-user-chip">
+        <div class="cur-user-av" id="curUserAv"></div>
+        <div>
+          <div class="cur-user-name" id="curUserName">—</div>
+          <div class="cur-user-role" id="curUserRole">—</div>
+        </div>
+      </div>
+      <button class="tb-btn btn-poc-tb" onclick="openPocModal()">📝 POC Report</button>
+      <button class="tb-btn btn-hod-tb" id="btnHodPanel" onclick="openHOD()" style="display:none;">👔 HOD Panel</button>
+      <button class="tb-btn btn-rep-tb" onclick="openModal('mReport')">📊 Daily Report</button>
+      <button class="tb-btn btn-logout" onclick="doLogout()">🚪 Logout</button>
+      <div class="tb-sep"></div>
+      <div class="tb-time">
+        <div class="tt" id="topTime">--:--</div>
+        <div class="td" id="topDate">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside>
+      <div>
+        <div class="sb-admin">
+          <div class="sb-admin-card">
+            <div class="sb-av-wrap">
+              <div class="sb-av" id="sbAv"></div>
+              <div class="av-edit">📷<input type="file" accept="image/*" onchange="changeAvatar(event)"></div>
+            </div>
+            <div class="sb-info">
+              <h3 id="sbName">—</h3>
+              <div class="sb-role" id="sbRole">—</div>
+              <div class="sb-dept" id="sbDept">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-sync">
+          <div class="sb-sync-card">
+            <div class="sb-sync-row">
+              <div class="sync-dot" id="sbDot"></div>
+              <span id="sbText" style="font-size:9px;font-weight:600;">Live Sync</span>
+              <span class="sb-timer" id="sbTimer">15s</span>
+            </div>
+            <div class="sb-prog"><div class="sb-bar" id="sbBar" style="width:100%"></div></div>
+          </div>
+        </div>
+        <ul class="nav-links">
+          <li class="active" id="nav-ALL">
+            <a onclick="switchCity('ALL')">🏠 All Cities <span class="nav-count" id="cnt-ALL">0</span></a>
+          </li>
+        </ul>
+        <div class="nav-title">📍 City Operations</div>
+        <ul class="nav-links">
+          <li id="nav-AUH"><a onclick="switchCity('AUH')">🟣 AUH — Abu Dhabi <span class="nav-count" id="cnt-AUH">0</span></a></li>
+          <li id="nav-AAN"><a onclick="switchCity('AAN')">🟡 AAN — Al Ain <span class="nav-count" id="cnt-AAN">0</span></a></li>
+          <li id="nav-DXB"><a onclick="switchCity('DXB')">🔵 DXB — Dubai <span class="nav-count" id="cnt-DXB">0</span></a></li>
+          <li id="nav-SHJ"><a onclick="switchCity('SHJ')">🟢 SHJ — Sharjah <span class="nav-count" id="cnt-SHJ">0</span></a></li>
+          <li id="nav-FUJ"><a onclick="switchCity('FUJ')">🟠 FUJ — Fujairah <span class="nav-count" id="cnt-FUJ">0</span></a></li>
+          <li id="nav-RAK"><a onclick="switchCity('RAK')">🔴 RAK — Ras Al Khaimah <span class="nav-count" id="cnt-RAK">0</span></a></li>
+          <li id="nav-AJM"><a onclick="switchCity('AJM')">⚪ AJM — Ajman <span class="nav-count" id="cnt-AJM">0</span></a></li>
+        </ul>
+      </div>
+      <div class="sb-footer">
+      <strong>Waqar SSE HOD Work V12.0</strong><br>
+      <span>© 2026 SSE Al Ain HO</span>
+    </div>
+    </aside>
+
+    <main>
+      <div class="stats-strip">
+        <div class="scard c1"><div class="scard-icon">👥</div><div><div class="scard-val" id="stTotal">0</div><div class="scard-lbl">Total Riders</div></div></div>
+        <div class="scard c2"><div class="scard-icon">✅</div><div><div class="scard-val" id="stActive">0</div><div class="scard-lbl">Active</div></div></div>
+        <div class="scard c3"><div class="scard-icon">🌴</div><div><div class="scard-val" id="stVac">0</div><div class="scard-lbl">Vacation</div></div></div>
+        <div class="scard c4"><div class="scard-icon">❌</div><div><div class="scard-val" id="stInact">0</div><div class="scard-lbl">Inactive</div></div></div>
+        <div class="scard c5"><div class="scard-icon">📊</div><div><div class="scard-val" id="stPct">0%</div><div class="scard-lbl">Active Rate</div></div></div>
+        <div class="scard c6"><div class="scard-icon">⏱</div><div><div class="scard-val" id="stSyncTime" style="font-size:10px;">--:--</div><div class="scard-lbl">Last Sync</div></div></div>
+      </div>
+      <div class="content">
+        <div class="panel" id="matrixPanel">
+          <div class="panel-hdr">
+            <h3>📊 City-wise Fleet Status Matrix</h3>
+            <div style="display:flex;gap:5px;">
+              <span class="pill pill-gold">Live</span>
+              <span class="pill pill-purple" id="matrixTotal">Loading...</span>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="matrix-table">
+              <thead><tr>
+                <th>STATUS</th><th>ABU DHABI</th><th>AL AIN</th><th>DUBAI</th>
+                <th>SHARJAH</th><th>FUJAIRAH</th><th>RAK</th><th>AJMAN</th><th>TOTAL</th>
+              </tr></thead>
+              <tbody id="matrixBody"><tr><td colspan="9"><div class="loading-row"><div class="spinner"></div>Loading...</div></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-hdr">
+            <h3 id="tableTitle">🚴 Fleet Operations — All Cities</h3>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="text" id="searchInput" placeholder="🔍 Search..." onkeyup="filterTable()"
+                style="border:1.5px solid var(--border);border-radius:8px;padding:5px 9px;font-size:11px;outline:none;width:160px;">
+              <span class="pill pill-purple" id="tableCount">0 Records</span>
+              <button class="btn btn-sm btn-primary" onclick="fetchData(true)">🔄</button>
+            </div>
+          </div>
+          <div id="loadBox" class="loading-row"><div class="spinner"></div>Connecting to Google Sheets...</div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr>
+                <th>#</th><th>Name</th><th>Rider ID</th><th>Status</th>
+                <th>City</th><th>EID</th><th>DL No</th>
+                <th>Personal Mobile</th><th>Company Mobile</th>
+                <th>Bike No</th><th>Visa</th><th>Remarks</th><th>Actions</th>
+              </tr></thead>
+              <tbody id="fleetBody"><tr><td colspan="13" style="text-align:center;padding:20px;color:var(--muted);">⏳ Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL: POC REPORT -->
+<div class="modal-ov" id="mPoc">
+  <div class="modal modal-md">
+    <div class="modal-head">
+      <div class="modal-head-icon">📝</div>
+      <div><h2>POC Daily Report Submission</h2><p>Submit city operations report to HOD Waqar Rafiq</p></div>
+      <button class="modal-close" onclick="closeModal('mPoc')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+        <div class="fg"><label>City Branch</label>
+          <select id="pCity">
+            <option value="">-- Select --</option>
+            <option value="AUH">AUH — Abu Dhabi</option>
+            <option value="AAN">AAN — Al Ain</option>
+            <option value="DXB">DXB — Dubai</option>
+            <option value="SHJ">SHJ — Sharjah</option>
+            <option value="FUJ">FUJ — Fujairah</option>
+            <option value="RAK">RAK — Ras Al Khaimah</option>
+            <option value="AJM">AJM — Ajman</option>
+          </select>
+        </div>
+        <div class="fg"><label>POC Name</label><input type="text" id="pName" placeholder="Full name"></div>
+        <div class="fg"><label>Date</label><input type="date" id="pDate"></div>
+        <div class="fg"><label>Shift</label>
+          <select id="pShift">
+            <option>🌅 Morning (6AM-2PM)</option>
+            <option>☀️ Afternoon (2PM-10PM)</option>
+            <option>🌙 Night (10PM-6AM)</option>
+            <option>📅 Full Day</option>
+          </select>
+        </div>
+      </div>
+      <div style="background:#f3e8ff;border-radius:10px;padding:10px;border:1px solid #d8b4fe;margin-bottom:9px;">
+        <div style="font-size:8.5px;font-weight:800;color:var(--primary);text-transform:uppercase;margin-bottom:6px;">📊 Fleet Numbers</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;">
+          <div class="fg" style="margin:0;"><label style="color:#6b21a8;">Total</label><input type="number" id="pTotal" placeholder="0" min="0"></div>
+          <div class="fg" style="margin:0;"><label style="color:#059669;">Active</label><input type="number" id="pActive" placeholder="0" min="0"></div>
+          <div class="fg" style="margin:0;"><label style="color:#d97706;">Vacation</label><input type="number" id="pVac" placeholder="0" min="0"></div>
+          <div class="fg" style="margin:0;"><label style="color:#dc2626;">Inactive</label><input type="number" id="pInact" placeholder="0" min="0"></div>
+        </div>
+      </div>
+      <div style="background:#fff5f5;border-radius:10px;padding:10px;border:1px solid #fca5a5;margin-bottom:9px;">
+        <div style="font-size:8.5px;font-weight:800;color:#dc2626;text-transform:uppercase;margin-bottom:6px;">⚠️ Defaulter Riders</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:6px;">
+          <div class="fg" style="margin:0;"><label>Rider Name</label><input type="text" id="dName" placeholder="Full name"></div>
+          <div class="fg" style="margin:0;"><label>Rider ID</label><input type="text" id="dId" placeholder="ID"></div>
+          <div class="fg" style="margin:0;"><label>Issue</label>
+            <select id="dIssue">
+              <option>🚫 Absent without notice</option>
+              <option>⏰ Late arrival</option>
+              <option>📉 Poor performance</option>
+              <option>⚠️ Misconduct</option>
+              <option>🔧 Equipment issue</option>
+              <option>📝 Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg" style="margin-bottom:6px;"><label>Note</label><input type="text" id="dNote" placeholder="Brief description..."></div>
+        <button class="btn btn-sm btn-danger" onclick="addDef()">➕ Add Defaulter</button>
+        <div id="defList" style="margin-top:7px;"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;">
+        <div class="fg"><label>Orders</label><input type="number" id="pOrders" placeholder="0" min="0"></div>
+        <div class="fg"><label>Rating ⭐</label><input type="number" id="pRating" placeholder="4.5" step="0.1" max="5" min="1"></div>
+        <div class="fg"><label>Issues Fixed</label><input type="number" id="pIssues" placeholder="0" min="0"></div>
+        <div class="fg"><label>Complaints</label><input type="number" id="pComp" placeholder="0" min="0"></div>
+      </div>
+      <div class="fg"><label>📝 Operations Notes</label><textarea id="pNotes" placeholder="Describe today's operations, challenges, achievements..."></textarea></div>
+      <div class="fg"><label>🏆 Best Rider Today</label><input type="text" id="pBest" placeholder="Rider name and ID"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger" onclick="closeModal('mPoc')">✕ Cancel</button>
+      <button class="btn btn-success" onclick="submitPOC()">✅ Submit to HOD</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: HOD PANEL -->
+<div class="modal-ov" id="mHod">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <div class="modal-head-icon">👔</div>
+      <div><h2>HOD Panel — Waqar Rafiq</h2><p>Head of Department • Keeta Aggregator • SSE Al Ain ⭐</p></div>
+      <button class="modal-close" onclick="closeModal('mHod')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:6px;margin-bottom:13px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="hodTab('reports')">📋 Reports</button>
+        <button class="btn btn-sm" style="background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;" onclick="hodTab('defaulters')">⚠️ Defaulters</button>
+        <button class="btn btn-sm btn-warn" onclick="hodTab('scores')">🏆 POC Scores</button>
+        <button class="btn btn-sm" style="background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;" onclick="hodTab('analytics')">📊 Analytics</button>
+        <button class="btn btn-sm btn-gold" onclick="hodTab('pocmgmt')">⚙️ POC Management</button>
+      </div>
+      <div id="hTab-reports"></div>
+      <div id="hTab-defaulters" style="display:none;"></div>
+      <div id="hTab-scores" style="display:none;"></div>
+      <div id="hTab-analytics" style="display:none;"></div>
+      <div id="hTab-pocmgmt" style="display:none;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-warn" onclick="dlAllReports()">📥 Download All</button>
+      <button class="btn btn-danger btn-sm" onclick="clearAll()">🗑 Clear Reports</button>
+      <button class="btn btn-primary" onclick="closeModal('mHod')">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: REPORT DETAIL -->
+<div class="modal-ov" id="mDetail">
+  <div class="modal modal-md">
+    <div class="modal-head">
+      <div class="modal-head-icon">📄</div>
+      <div><h2 id="dtTitle">Report Detail</h2><p id="dtSub">Full report</p></div>
+      <button class="modal-close" onclick="closeModal('mDetail')">✕</button>
+    </div>
+    <div class="modal-body" id="dtBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-warn" onclick="dlReport(curId)">📥 Download</button>
+      <button class="btn btn-danger" onclick="delReport(curId)">🗑 Delete</button>
+      <button class="btn btn-wa" onclick="shareWA(curId)">💬 WhatsApp</button>
+      <button class="btn btn-primary" onclick="closeModal('mDetail')">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: DAILY REPORT -->
+<div class="modal-ov" id="mReport">
+  <div class="modal modal-md">
+    <div class="modal-head">
+      <div class="modal-head-icon">📊</div>
+      <div><h2>Management Daily Report</h2><p>Generate & send to management via WhatsApp</p></div>
+      <button class="modal-close" onclick="closeModal('mReport')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:#f8fafc;border-radius:10px;padding:12px;border:1px solid var(--border);font-family:'Courier New',monospace;font-size:10.5px;line-height:1.8;white-space:pre-wrap;max-height:390px;overflow-y:auto;" id="reportMsgBox">Click "Generate" to create today's report...</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" onclick="generateReport()">📊 Generate</button>
+      <button class="btn btn-success" onclick="copyReport()">📋 Copy</button>
+      <button class="btn btn-wa" onclick="sendReportWA()">💬 Send WhatsApp</button>
+      <button class="btn btn-primary" onclick="closeModal('mReport')">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+//  ⚙️ CONFIG — اپنا Google Sheet URL یہاں لگائیں
+// ══════════════════════════════════════
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzWEW1cMhadQICnxeL6oc0er1HHReLSfmM-DJBZeEm2X-ttr3IZo6Txys6_bY6CZ4FNig/exec";
+const SYNC_SEC  = 15;
+
+const C_MAP = {
+  'ABU DHABI':'AUH','AL AIN':'AAN','DUBAI':'DXB',
+  'SHARJAH':'SHJ','FUJAIRAH':'FUJ','RAK':'RAK','AJMAN':'AJM'
+};
+const C_INFO = {
+  AUH:{name:'Abu Dhabi',col:'#7c3aed'},
+  AAN:{name:'Al Ain',col:'#d97706'},
+  DXB:{name:'Dubai',col:'#2563eb'},
+  SHJ:{name:'Sharjah',col:'#059669'},
+  FUJ:{name:'Fujairah',col:'#dc2626'},
+  RAK:{name:'Ras Al Khaimah',col:'#0891b2'},
+  AJM:{name:'Ajman',col:'#7c3aed'},
+};
+
+// ══════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════
+let gData={}, curCity='ALL', cdSec=SYNC_SEC, cdInt=null, syncing=false;
+let curId=null, tmpDefs=[], curUser=null, selKey=null;
+let pocReports=JSON.parse(localStorage.getItem('k_poc_rpts_v3'))||[];
+
+// ══════════════════════════════════════
+//  🔐 POC PINS — یہاں names اور PINs change کریں
+// ══════════════════════════════════════
+let pocPins=JSON.parse(localStorage.getItem('k_poc_pins_v2'))||{
+  HOD:{name:'Waqar Rafiq',  pin:'113344', wa:'+971500000000', city:'ALL', role:'Head of Department',        photo:''},
+  AUH:{name:'Ali Khan',     pin:'1111',   wa:'+971501111111', city:'AUH', role:'City POC — Abu Dhabi',      photo:''},
+  AAN:{name:'Tariq Ahmed',  pin:'2222',   wa:'+971502222222', city:'AAN', role:'City POC — Al Ain',         photo:''},
+  DXB:{name:'Usman Malik',  pin:'3333',   wa:'+971503333333', city:'DXB', role:'City POC — Dubai',          photo:''},
+  SHJ:{name:'Bilal Raza',   pin:'4444',   wa:'+971504444444', city:'SHJ', role:'City POC — Sharjah',        photo:''},
+  FUJ:{name:'Fahad Saeed',  pin:'5555',   wa:'+971505555555', city:'FUJ', role:'City POC — Fujairah',       photo:''},
+  RAK:{name:'Nabeel Akram', pin:'6666',   wa:'+971506666666', city:'RAK', role:'City POC — Ras Al Khaimah', photo:''},
+  AJM:{name:'Zain Iqbal',   pin:'7777',   wa:'+971507777777', city:'AJM', role:'City POC — Ajman',          photo:''},
+};
+
+function savePocPins(){localStorage.setItem('k_poc_pins_v2',JSON.stringify(pocPins));}
+
+// ══════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════
+function toast(msg,t='s'){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className=`toast show ${t}`;
+  clearTimeout(el._t);el._t=setTimeout(()=>{el.className='toast';},3000);
+}
+
+// ══════════════════════════════════════
+//  BUILD LOGIN GRID
+// ══════════════════════════════════════
+function buildGrid(){
+  const grid=document.getElementById('pocGrid');
+  grid.innerHTML='';
+
+  // HOD Card — full width
+  const hod=pocPins['HOD'];
+  const hodEl=document.createElement('div');
+  hodEl.className='poc-chip hod-chip';
+  hodEl.dataset.key='HOD';
+  hodEl.innerHTML=`
+    <div class="poc-chip-av" id="lav_HOD">
+      ${hod.photo?`<img src="${hod.photo}" alt="">`:hod.name.substring(0,2).toUpperCase()}
+    </div>
+    <div class="hod-chip-info">
+      <div class="n">${hod.name}</div>
+      <div class="r">HEAD OF DEPARTMENT</div>
+      <div class="d">⭐ SSE Al Ain Head Office</div>
+    </div>`;
+  hodEl.onclick=()=>selectChip('HOD');
+  grid.appendChild(hodEl);
+
+  // City POC Cards
+  ['AUH','AAN','DXB','SHJ','FUJ','RAK','AJM'].forEach(k=>{
+    const p=pocPins[k];
+    const el=document.createElement('div');
+    el.className='poc-chip';
+    el.dataset.key=k;
+    el.innerHTML=`
+      <div class="poc-chip-av" id="lav_${k}">
+        ${p.photo?`<img src="${p.photo}" alt="">`:p.name.substring(0,2).toUpperCase()}
+      </div>
+      <div class="poc-chip-name">${p.name.split(' ')[0]}</div>
+      <div class="poc-chip-city">${k}</div>`;
+    el.onclick=()=>selectChip(k);
+    grid.appendChild(el);
+  });
+}
+
+function selectChip(key){
+  selKey=key;
+  const p=pocPins[key];
+  document.querySelectorAll('.poc-chip').forEach(c=>c.classList.remove('sel'));
+  document.querySelectorAll('.poc-chip').forEach(c=>{
+    if(c.dataset.key===key)c.classList.add('sel');
+  });
+  const spAv=document.getElementById('spAv');
+  spAv.innerHTML=p.photo?`<img src="${p.photo}" alt="">`:p.name.substring(0,2).toUpperCase();
+  document.getElementById('spName').textContent=p.name;
+  document.getElementById('spRole').textContent=p.role||key;
+  document.getElementById('selPrev').classList.add('show');
+  document.getElementById('uploadRow').classList.add('show');
+  document.getElementById('loginBtn').disabled=false;
+  document.getElementById('loginErr').classList.remove('show');
+  document.getElementById('pinInput').value='';
+  document.getElementById('pinInput').focus();
+}
+
+function handleLoginPhoto(e){
+  const f=e.target.files[0];if(!f||!selKey)return;
+  const rd=new FileReader();
+  rd.onload=ev=>{
+    const src=ev.target.result;
+    pocPins[selKey].photo=src;
+    savePocPins();
+    const av=document.getElementById('lav_'+selKey);
+    if(av)av.innerHTML=`<img src="${src}" alt="">`;
+    const spAv=document.getElementById('spAv');
+    if(spAv)spAv.innerHTML=`<img src="${src}" alt="">`;
+    toast('✅ Photo saved!','s');
+  };
+  rd.readAsDataURL(f);
+}
+
+function togglePin(){
+  const i=document.getElementById('pinInput');
+  i.type=i.type==='password'?'text':'password';
+}
+
+// ══════════════════════════════════════
+//  🔐 LOGIN LOGIC
+// ══════════════════════════════════════
+function doLogin(){
+  if(!selKey){toast('⚠️ Select your profile!','w');return;}
+  const entered=document.getElementById('pinInput').value.trim();
+  const correct=pocPins[selKey].pin;
+  if(entered!==correct){
+    document.getElementById('loginErr').classList.add('show');
+    document.getElementById('pinInput').value='';
+    document.getElementById('pinInput').focus();
+    const card=document.querySelector('.login-card');
+    card.style.animation='none';
+    setTimeout(()=>{card.style.animation='shake .4s ease';},10);
+    return;
+  }
+  document.getElementById('loginErr').classList.remove('show');
+  curUser={key:selKey,...pocPins[selKey]};
+  initApp();
+}
+
+// ══════════════════════════════════════
+//  INIT APP
+// ══════════════════════════════════════
+function initApp(){
+  const isHOD=curUser.key==='HOD';
+
+  // Show app
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('appWrap').classList.add('show');
+
+  // Topbar
+  setAv('curUserAv',curUser);
+  document.getElementById('curUserName').textContent=curUser.name;
+  document.getElementById('curUserRole').textContent=curUser.role||curUser.key;
+  document.getElementById('tbBadge').textContent=isHOD?'HEAD OF DEPT':curUser.key+' POC';
+  document.getElementById('btnHodPanel').style.display=isHOD?'flex':'none';
+
+  // Sidebar
+  setAv('sbAv',curUser);
+  document.getElementById('sbName').textContent=curUser.name;
+  document.getElementById('sbRole').textContent=isHOD?'HEAD OF DEPARTMENT':'CITY POC';
+  document.getElementById('sbDept').textContent=isHOD?'⭐ SSE Al Ain Head Office':`📍 ${C_INFO[curUser.city]?.name||curUser.city} Branch`;
+
+  // City Access Control
+  if(!isHOD){
+    // POC sees only their city
+    curCity=curUser.city;
+    document.getElementById('nav-ALL').style.display='none';
+    ['AUH','AAN','DXB','SHJ','FUJ','RAK','AJM'].forEach(k=>{
+      const li=document.getElementById('nav-'+k);
+      if(!li)return;
+      if(k!==curUser.city){li.style.opacity='.3';li.style.pointerEvents='none';}
+    });
+    document.querySelectorAll('.nav-links li').forEach(li=>li.classList.remove('active'));
+    const myNav=document.getElementById('nav-'+curUser.city);
+    if(myNav){myNav.classList.add('active');myNav.style.opacity='1';myNav.style.pointerEvents='';}
+    document.getElementById('matrixPanel').style.display='none';
+  } else {
+    // HOD sees everything
+    document.getElementById('nav-ALL').style.display='';
+    ['AUH','AAN','DXB','SHJ','FUJ','RAK','AJM'].forEach(k=>{
+      const li=document.getElementById('nav-'+k);
+      if(li){li.style.opacity='';li.style.pointerEvents='';}
+    });
+    curCity='ALL';
+    document.querySelectorAll('.nav-links li').forEach(li=>li.classList.remove('active'));
+    document.getElementById('nav-ALL').classList.add('active');
+    document.getElementById('matrixPanel').style.display='';
+  }
+
+  // Pre-fill POC report form
+  document.getElementById('pDate').value=new Date().toISOString().split('T')[0];
+  if(!isHOD){
+    document.getElementById('pCity').value=curUser.city||'';
+    document.getElementById('pName').value=curUser.name||'';
+  }
+
+  startClock();
+  fetchData(true);
+  startCountdown();
+}
+
+function setAv(elId,user){
+  const el=document.getElementById(elId);if(!el)return;
+  if(user.photo){
+    el.innerHTML=`<img src="${user.photo}" alt="${user.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+  } else {
+    el.textContent=user.name.substring(0,2).toUpperCase();
+    el.style.display='flex';el.style.alignItems='center';el.style.justifyContent='center';
+  }
+}
+
+// ══════════════════════════════════════
+//  LOGOUT
+// ══════════════════════════════════════
+function doLogout(){
+  if(!confirm('Logout from dashboard?'))return;
+  curUser=null;selKey=null;gData={};curCity='ALL';clearInterval(cdInt);
+  document.getElementById('appWrap').classList.remove('show');
+  document.getElementById('loginPage').style.display='flex';
+  document.getElementById('pinInput').value='';
+  document.getElementById('loginBtn').disabled=true;
+  document.getElementById('selPrev').classList.remove('show');
+  document.getElementById('uploadRow').classList.remove('show');
+  document.querySelectorAll('.poc-chip').forEach(c=>c.classList.remove('sel'));
+  document.getElementById('loginErr').classList.remove('show');
+  ['AUH','AAN','DXB','SHJ','FUJ','RAK','AJM'].forEach(k=>{
+    const li=document.getElementById('nav-'+k);
+    if(li){li.style.opacity='';li.style.pointerEvents='';}
+  });
+  toast('👋 Logged out','i');
+}
+
+// ══════════════════════════════════════
+//  AVATAR CHANGE (in app)
+// ══════════════════════════════════════
+function changeAvatar(e){
+  const f=e.target.files[0];if(!f||!curUser)return;
+  const rd=new FileReader();
+  rd.onload=ev=>{
+    const src=ev.target.result;
+    curUser.photo=src;
+    pocPins[curUser.key].photo=src;
+    savePocPins();
+    setAv('sbAv',curUser);
+    setAv('curUserAv',curUser);
+    toast('✅ Photo updated!','s');
+  };
+  rd.readAsDataURL(f);
+}
+
+// ══════════════════════════════════════
+//  CLOCK
+// ══════════════════════════════════════
+function startClock(){
+  function tick(){
+    const n=new Date();
+    document.getElementById('topTime').textContent=n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('topDate').textContent=n.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'});
+  }
+  tick();setInterval(tick,1000);
+}
+
+// ══════════════════════════════════════
+//  MODAL
+// ══════════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-ov').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});
+});
+
+// ══════════════════════════════════════
+//  SYNC UI
+// ══════════════════════════════════════
+function setSyncUI(state){
+  ['sbDot','hSyncDot'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.className='sync-dot'+(state==='syncing'?' syncing':state==='err'?' err':'');
+  });
+  ['sbText','hSyncText'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.textContent=state==='syncing'?'Syncing...':state==='err'?'Error!':'Live';
+  });
+  if(state==='live'){
+    const t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    document.getElementById('stSyncTime').textContent=t;
+  }
+}
+
+function startCountdown(){
+  cdSec=SYNC_SEC;clearInterval(cdInt);updateCD();
+  cdInt=setInterval(()=>{cdSec--;if(cdSec<=0){cdSec=SYNC_SEC;fetchData(false);}updateCD();},1000);
+}
+function updateCD(){
+  const p=(cdSec/SYNC_SEC)*100;
+  ['sbTimer','hSyncTimer'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=cdSec+'s';});
+  const bar=document.getElementById('sbBar');if(bar)bar.style.width=p+'%';
+}
+
+// ══════════════════════════════════════
+//  🌐 FETCH DATA FROM GOOGLE SHEETS
+// ══════════════════════════════════════
+async function fetchData(showLoad=true){
+  if(syncing)return;syncing=true;setSyncUI('syncing');
+  const lb=document.getElementById('loadBox');
+  if(showLoad&&lb)lb.style.display='flex';
+  try{
+    const res=await fetch(SHEET_URL+'?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const text=await res.text();
+    let parsed;
+    try{parsed=JSON.parse(text);}catch(e){throw new Error('Invalid JSON from server');}
+    if(Array.isArray(parsed)){
+      gData={};
+      parsed.forEach(row=>{
+        if(!row)return;
+        const ck=C_MAP[(row[4]||'').toString().trim().toUpperCase()];
+        if(!ck)return;
+        if(!gData[ck])gData[ck]=[['S/N','Name','RiderID','Status','City','EID','DL','PersonalMobile','CompanyMobile','Bike','Visa','Remarks']];
+        gData[ck].push(row);
+      });
+    } else if(typeof parsed==='object'&&parsed!==null){
+      gData=parsed;
+    } else throw new Error('Unexpected data format');
+    if(lb)lb.style.display='none';
+    setSyncUI('live');renderAll();
+    if(showLoad)toast('✅ Data synced!','s');
+  }catch(err){
+    console.error('Fetch error:',err);setSyncUI('err');
+    if(lb)lb.style.display='none';
+    const body=document.getElementById('fleetBody');
+    if(body)body.innerHTML=`<tr><td colspan="13"><div style="text-align:center;padding:28px;">
+      <div style="font-size:28px;margin-bottom:8px;">❌</div>
+      <div style="font-weight:700;color:#dc2626;margin-bottom:5px;">Connection Failed</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">${err.message}</div>
+      <button class="btn btn-primary" onclick="fetchData(true)">🔄 Retry</button>
+    </div></td></tr>`;
+    if(showLoad)toast('❌ Failed to load data','e');
+  }
+  syncing=false;
+}
+
+// ══════════════════════════════════════
+//  RENDER ALL
+// ══════════════════════════════════════
+function renderAll(){updateStats();updateNavCounts();renderMatrix();renderFleet();}
+
+function updateStats(){
+  let tot=0,act=0,vac=0,ina=0;
+  const cities=curCity==='ALL'?Object.keys(gData):[curCity];
+  cities.forEach(c=>{
+    if(!gData[c])return;
+    for(let i=1;i<gData[c].length;i++){
+      const r=gData[c][i];
+      if(!(r[1]||'').toString().trim())continue;
+      tot++;
+      const st=(r[3]||'').toString().toUpperCase();
+      if(st==='ACTIVE')act++;else if(st.includes('VACATION'))vac++;else ina++;
+    }
+  });
+  document.getElementById('stTotal').textContent=tot;
+  document.getElementById('stActive').textContent=act;
+  document.getElementById('stVac').textContent=vac;
+  document.getElementById('stInact').textContent=ina;
+  const pct=tot?Math.round(act/tot*100):0;
+  document.getElementById('stPct').textContent=pct+'%';
+  document.getElementById('tableCount').textContent=tot+' Records';
+}
+
+function updateNavCounts(){
+  const keys=['AUH','AAN','DXB','SHJ','FUJ','RAK','AJM'];
+  let all=0;
+  keys.forEach(k=>{
+    let n=0;
+    if(gData[k])for(let i=1;i<gData[k].length;i++)if((gData[k][i][1]||'').toString().trim())n++;
+    all+=n;
+    const el=document.getElementById('cnt-'+k);if(el)el.textContent=n;
+  });
+  const ae=document.getElementById('cnt-ALL');if(ae)ae.textContent=all;
+}
+
+function renderMatrix(){
+  const sts=['ACTIVE','VACATION','SUPER STAR VISA','LABOUR CARD','4 PL','FREELANCER'];
+  const cns=['ABU DHABI','AL AIN','DUBAI','SHARJAH','FUJAIRAH','RAK','AJMAN'];
+  let html='',cols=new Array(cns.length).fill(0),grand=0;
+  sts.forEach(st=>{
+    let rowT=0,rh=`<tr><td>${st}</td>`;
+    cns.forEach((cn,i)=>{
+      const k=C_MAP[cn];let cnt=0;
+      if(gData[k])for(let j=1;j<gData[k].length;j++){
+        const r=gData[k][j];
+        if(!(r[1]||'').toString().trim())continue;
+        const sc=(r[3]||'').toString().trim().toUpperCase();
+        const kc=(r[10]||'').toString().trim().toUpperCase();
+        if(st==='ACTIVE'){if(sc==='ACTIVE'){cnt++;cols[i]++;grand++;}}
+        else if(st==='VACATION'){if(sc.includes('VACATION'))cnt++;}
+        else{if(sc==='ACTIVE'&&kc===st)cnt++;}
+      }
+      rowT+=cnt;
+      rh+=cnt?`<td><strong style="color:var(--primary);">${cnt}</strong></td>`:`<td><span style="color:#cbd5e1;">—</span></td>`;
+    });
+    rh+=`<td><strong>${rowT}</strong></td></tr>`;html+=rh;
+  });
+  let tr=`<tr><td>✅ TOTAL ACTIVE</td>`;
+  cols.forEach(v=>tr+=`<td>${v}</td>`);
+  tr+=`<td>${grand}</td></tr>`;
+  document.getElementById('matrixBody').innerHTML=html+tr;
+  document.getElementById('matrixTotal').textContent=grand+' Active';
+}
+
+function renderFleet(){
+  const body=document.getElementById('fleetBody');
+  let html='',cnt=0;
+  const isHOD=curUser&&curUser.key==='HOD';
+  const cities=curCity==='ALL'?Object.keys(gData):[curCity];
+  cities.forEach(ct=>{
+    if(!gData[ct])return;
+    for(let i=1;i<gData[ct].length;i++){
+      const r=gData[ct][i];
+      const nm=(r[1]||'').toString().trim();if(!nm)continue;
+      cnt++;
+      const sn=r[0]||cnt,rid=r[2]||'',st=(r[3]||'').toString(),wc=r[4]||ct,
+        eid=r[5]||'',dl=r[6]||'',pm=(r[7]||'').toString().trim(),
+        cm=(r[8]||'').toString().trim(),bike=r[9]||'',visa=r[10]||'',rem=r[11]||'',rowN=i+1;
+      const stU=st.toUpperCase();
+      const bc=stU==='ACTIVE'?'b-ok':stU.includes('VACATION')?'b-warn':'b-bad';
+      const init=nm.split(' ').map(w=>w[0]||'').join('').substring(0,2).toUpperCase();
+      const pmc=pm.replace(/\D/g,''),cmc=cm.replace(/\D/g,''),main=pmc||cmc;
+      html+=`<tr>
+        <td style="color:var(--muted);font-weight:700;font-size:10px;">${sn}</td>
+        <td><div class="rider-cell"><div class="rider-av">${init}</div><strong style="font-size:11px;">${nm}</strong></div></td>
+        <td><code style="background:#f1f5f9;padding:2px 5px;border-radius:4px;font-size:10px;">${rid}</code></td>
+        <td><span class="badge ${bc}">${st||'—'}</span></td>
+        <td style="font-size:10px;">📍${wc}</td>
+        <td style="font-size:10px;">${eid}</td>
+        <td style="font-size:10px;">${dl}</td>
+        <td><div style="display:flex;align-items:center;gap:3px;font-size:10px;">${pm}${pmc?`<a class="wa-link" href="https://wa.me/${pmc}" target="_blank">💬</a>`:''}</div></td>
+        <td><div style="display:flex;align-items:center;gap:3px;font-size:10px;">${cm}${cmc?`<a class="wa-link" href="https://wa.me/${cmc}" target="_blank">💬</a>`:''}</div></td>
+        <td style="font-size:10px;">🏍${bike}</td>
+        <td style="font-size:10px;">${visa}</td>
+        <td style="max-width:90px;overflow:hidden;text-overflow:ellipsis;font-size:10px;" title="${rem}">${rem}</td>
+        <td>
+          <div style="display:flex;gap:3px;">
+            ${main?`<a class="wa-link" href="https://wa.me/${main}" target="_blank">💬WA</a>`:''}
+            <button class="btn btn-sm btn-danger" onclick="delRider('${ct}',${rowN})">🗑</button>
+          </div>
+        </td>
+      </tr>`;
+    }
+  });
+  document.getElementById('tableCount').textContent=cnt+' Records';
+  body.innerHTML=html||`<tr><td colspan="13"><div style="text-align:center;padding:25px;color:var(--muted);">📭 No records found.</div></td></tr>`;
+  const mp=document.getElementById('matrixPanel');
+  if(mp)mp.style.display=(isHOD&&curCity==='ALL')?'':'none';
+  const ci=C_INFO[curCity];
+  document.getElementById('tableTitle').textContent=
+    curCity==='ALL'?'🚴 Fleet Operations — All Cities':`🚴 Fleet Operations — ${curCity} (${ci?.name||''})`;
+}
+
+function filterTable(){
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  const rows=document.getElementById('fleetBody').getElementsByTagName('tr');
+  let v=0;
+  Array.from(rows).forEach(tr=>{
+    const show=tr.textContent.toLowerCase().includes(q);
+    tr.style.display=show?'':'none';if(show)v++;
+  });
+  document.getElementById('tableCount').textContent=v+' Records';
+}
+
+// ══════════════════════════════════════
+//  CITY SWITCH
+// ══════════════════════════════════════
+function switchCity(code){
+  const isHOD=curUser&&curUser.key==='HOD';
+  if(!isHOD&&code!==curUser.city&&code!=='ALL'){
+    toast('⚠️ Access restricted to your city only!','w');return;
+  }
+  if(!isHOD&&code==='ALL'){
+    toast('⚠️ POC access is city-specific only!','w');return;
+  }
+  curCity=code;
+  document.querySelectorAll('.nav-links li').forEach(li=>li.classList.remove('active'));
+  document.getElementById('nav-'+code).classList.add('active');
+  renderFleet();updateStats();
+}
+
+// ══════════════════════════════════════
+//  DELETE RIDER
+// ══════════════════════════════════════
+async function delRider(sheet,row){
+  if(!confirm(`Delete this record from ${sheet}?`))return;
+  toast('🗑 Deleting...','i');
+  try{
+    const res=await fetch(`${SHEET_URL}?sheet=${encodeURIComponent(sheet)}&row=${row}&t=${Date.now()}`);
+    const d=await res.json();
+    if(d.status==='success'){toast('✅ Deleted!','s');fetchData(false);}
+    else toast('❌ Delete failed!','e');
+  }catch{toast('❌ Server error!','e');}
+}
+
+// ══════════════════════════════════════
+//  POC REPORT
+// ══════════════════════════════════════
+function openPocModal(){
+  document.getElementById('pDate').value=new Date().toISOString().split('T')[0];
+  tmpDefs=[];renderDefList();
+  if(curUser&&curUser.key!=='HOD'){
+    document.getElementById('pCity').value=curUser.city||'';
+    document.getElementById('pName').value=curUser.name||'';
+  }
+  openModal('mPoc');
+}
+
+function addDef(){
+  const name=document.getElementById('dName').value.trim();
+  const id=document.getElementById('dId').value.trim();
+  const issue=document.getElementById('dIssue').value;
+  const note=document.getElementById('dNote').value.trim();
+  if(!name){toast('⚠️ Enter rider name!','w');return;}
+  tmpDefs.push({name,id,issue,note});
+  document.getElementById('dName').value='';
+  document.getElementById('dId').value='';
+  document.getElementById('dNote').value='';
+  renderDefList();
+  toast('⚠️ Defaulter added','w');
+}
+
+function renderDefList(){
+  const w=document.getElementById('defList');
+  if(!tmpDefs.length){
+    w.innerHTML='<div style="font-size:10px;color:var(--muted);text-align:center;padding:5px;">No defaulters ✅</div>';
+    return;
+  }
+  w.innerHTML=tmpDefs.map((d,i)=>`
+    <div style="background:#fff;border:1px solid #fca5a5;border-radius:7px;padding:7px 9px;display:flex;align-items:center;gap:7px;margin-bottom:4px;">
+      <span>⚠️</span>
+      <div style="flex:1;"><strong style="font-size:10px;">${d.name}${d.id?' ('+d.id+')':''}</strong><br>
+      <span style="font-size:9px;color:#dc2626;">${d.issue}</span>
+      ${d.note?`<br><span style="font-size:9px;color:var(--muted);">${d.note}</span>`:''}</div>
+      <button onclick="tmpDefs.splice(${i},1);renderDefList();"
+        style="background:#fee2e2;border:none;border-radius:5px;padding:2px 6px;cursor:pointer;font-size:10px;font-weight:700;color:#dc2626;">✕</button>
+    </div>`).join('');
+}
+
+function calcScore(r){
+  let s=100;
+  const tot=+r.total||1,act=+r.active||0,rate=act/tot;
+  if(rate>=.9)s+=10;else if(rate>=.8)s+=5;else if(rate>=.7)s-=5;
+  else if(rate>=.6)s-=15;else s-=25;
+  s-=(r.defaulters?.length||0)*8;
+  s-=(+r.complaints||0)*5;
+  const rat=+r.rating||0;
+  if(rat>=4.8)s+=10;else if(rat>=4.5)s+=5;
+  else if(rat<3.5&&rat>0)s-=15;
+  if(!r.notes||r.notes.length<20)s-=10;
+  if(r.bestRider)s+=5;
+  return Math.max(0,Math.min(100,s));
+}
+function scClass(s){return s>=80?'sc-a':s>=60?'sc-b':'sc-c';}
+function scLabel(s){return s>=80?'🟢 Excellent':s>=60?'🟡 Average':'🔴 Poor';}
+
+function submitPOC(){
+  const city=document.getElementById('pCity').value;
+  const name=document.getElementById('pName').value.trim();
+  const date=document.getElementById('pDate').value;
+  const total=document.getElementById('pTotal').value;
+  const active=document.getElementById('pActive').value;
+  if(!city||!name||!date){toast('⚠️ City, Name & Date required!','w');return;}
+  if(!total||!active){toast('⚠️ Enter fleet numbers!','w');return;}
+  const rpt={
+    id:'R_'+Date.now(),city,pocName:name,date,
+    shift:document.getElementById('pShift').value,
+    total:+total,active:+active,
+    vacation:+document.getElementById('pVac').value||0,
+    inactive:+document.getElementById('pInact').value||0,
+    orders:+document.getElementById('pOrders').value||0,
+    rating:+document.getElementById('pRating').value||0,
+    issues:+document.getElementById('pIssues').value||0,
+    complaints:+document.getElementById('pComp').value||0,
+    notes:document.getElementById('pNotes').value.trim(),
+    bestRider:document.getElementById('pBest').value.trim(),
+    defaulters:[...tmpDefs],
+    submittedAt:new Date().toISOString(),hodReviewed:false,
+  };
+  rpt.score=calcScore(rpt);
+  pocReports.unshift(rpt);
+  localStorage.setItem('k_poc_rpts_v3',JSON.stringify(pocReports));
+  closeModal('mPoc');
+  toast(`✅ Report submitted! Score: ${rpt.score}/100`,'s');
+}
+
+// ══════════════════════════════════════
+//  HOD PANEL
+// ══════════════════════════════════════
+function openHOD(){hodTab('reports');openModal('mHod');}
+
+function hodTab(tab){
+  ['reports','defaulters','scores','analytics','pocmgmt'].forEach(t=>{
+    document.getElementById('hTab-'+t).style.display=t===tab?'':'none';
+  });
+  if(tab==='reports')    renderHodReports();
+  if(tab==='defaulters') renderHodDefaulters();
+  if(tab==='scores')     renderHodScores();
+  if(tab==='analytics')  renderHodAnalytics();
+  if(tab==='pocmgmt')    renderPocMgmt();
+}
+
+function renderHodReports(){
+  const el=document.getElementById('hTab-reports');
+  if(!pocReports.length){
+    el.innerHTML='<div style="text-align:center;padding:22px;color:var(--muted);">No reports yet. POCs need to submit reports.</div>';return;
+  }
+  el.innerHTML=`<div class="tbl-wrap"><table>
+    <thead><tr>
+      <th>Date</th><th>POC</th><th>City</th><th>Active</th>
+      <th>Defaulters</th><th>Orders</th><th>Rating</th><th>Score</th><th>Actions</th>
+    </tr></thead>
+    <tbody>${pocReports.map(r=>{
+      const sc=r.score||0,scCls=sc>=80?'b-ok':sc>=60?'b-warn':'b-bad';
+      return `<tr>
+        <td style="font-size:10px;">${r.date}<br><span style="color:var(--muted);font-size:9px;">${r.shift||''}</span></td>
+        <td><strong>${r.pocName}</strong></td>
+        <td><strong>${r.city}</strong></td>
+        <td><span class="badge b-ok">✅ ${r.active}</span></td>
+        <td>${r.defaulters?.length?`<span class="badge b-bad">⚠️ ${r.defaulters.length}</span>`:`<span class="badge b-ok">✅ 0</span>`}</td>
+        <td>${r.orders||'—'}</td>
+        <td>${r.rating?'⭐'+r.rating:'—'}</td>
+        <td><span class="badge ${scCls}">${sc}/100</span></td>
+        <td><div style="display:flex;gap:3px;">
+          <button class="btn btn-sm btn-primary" onclick="viewReport('${r.id}')">👁</button>
+          <button class="btn btn-sm btn-warn" onclick="markReviewed('${r.id}')">✔</button>
+          <button class="btn btn-sm btn-danger" onclick="delReport('${r.id}')">🗑</button>
+        </div></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`;
+}
+
+function renderHodDefaulters(){
+  const el=document.getElementById('hTab-defaulters');
+  const all=[];
+  pocReports.forEach(r=>{(r.defaulters||[]).forEach(d=>all.push({...d,city:r.city,poc:r.pocName,date:r.date}));});
+  if(!all.length){
+    el.innerHTML='<div style="text-align:center;padding:22px;font-weight:700;color:#059669;">✅ No defaulters across all cities!</div>';return;
+  }
+  el.innerHTML=`<div style="background:#fff5f5;border-radius:12px;border:1px solid #fca5a5;padding:13px;">
+    <div style="font-size:11px;font-weight:800;color:#dc2626;margin-bottom:9px;">⚠️ All Defaulter Riders (${all.length})</div>
+    ${all.map(d=>`
+      <div style="background:#fff;border:1px solid #fca5a5;border-radius:8px;padding:9px;margin-bottom:5px;display:flex;align-items:center;gap:8px;">
+        <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#ef4444);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800;flex-shrink:0;">${d.name.substring(0,2).toUpperCase()}</div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <strong style="font-size:12px;">${d.name}</strong>
+            ${d.id?`<code style="background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:9px;">${d.id}</code>`:''}
+            <span class="badge b-bad">${d.issue}</span>
+            <span class="badge b-info">📍 ${d.city}</span>
+          </div>
+          ${d.note?`<div style="font-size:10px;color:#dc2626;margin-top:2px;">📝 ${d.note}</div>`:''}
+          <div style="font-size:9px;color:var(--muted);margin-top:2px;">POC: ${d.poc} • ${d.date}</div>
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+
+function renderHodScores(){
+  const el=document.getElementById('hTab-scores');
+  const map={};
+  pocReports.forEach(r=>{
+    if(!map[r.city])map[r.city]={city:r.city,poc:r.pocName,scores:[],cnt:0,def:0,comp:0};
+    map[r.city].scores.push(r.score||0);map[r.city].cnt++;
+    map[r.city].def+=r.defaulters?.length||0;map[r.city].comp+=r.complaints||0;
+    map[r.city].poc=r.pocName;
+  });
+  const sorted=Object.values(map)
+    .map(c=>({...c,avg:Math.round(c.scores.reduce((a,b)=>a+b,0)/c.scores.length)}))
+    .sort((a,b)=>b.avg-a.avg);
+  if(!sorted.length){el.innerHTML='<div style="text-align:center;padding:22px;color:var(--muted);">No data yet.</div>';return;}
+  const emoji=['🥇','🥈','🥉'];
+  el.innerHTML=sorted.map((c,i)=>{
+    const ci=C_INFO[c.city]||{col:'#64748b'};
+    const poc=pocPins[c.city]||{};
+    const avH=poc.photo?`<img src="${poc.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`:c.poc.split(' ').map(w=>w[0]).join('').substring(0,2);
+    return `<div style="background:#f8fafc;border-radius:12px;border:1px solid var(--border);padding:12px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <div style="font-size:17px;">${i<3?emoji[i]:'#'+(i+1)}</div>
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--pl));display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;flex-shrink:0;border:2px solid ${ci.col};overflow:hidden;">${avH}</div>
+        <div style="flex:1;">
+          <div style="font-weight:800;font-size:12px;">${c.poc}</div>
+          <div style="font-size:9px;color:var(--muted);">${c.city} • ${c.cnt} reports</div>
+        </div>
+        <div class="score-ring ${scClass(c.avg)}"><div class="sv">${c.avg}</div><div class="sl">/100</div></div>
+      </div>
+      <div style="margin-top:8px;">
+        <div class="prog-wrap"><div class="prog-bar" style="width:${c.avg}%;background:${c.avg>=80?'linear-gradient(90deg,#059669,#10b981)':c.avg>=60?'linear-gradient(90deg,#d97706,#f59e0b)':'linear-gradient(90deg,#dc2626,#ef4444)'};"></div></div>
+        <div style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap;">
+          <span class="badge b-info">📋 ${c.cnt}</span>
+          <span class="badge ${c.def>0?'b-bad':'b-ok'}">⚠️ ${c.def}</span>
+          <span class="badge ${c.comp>0?'b-warn':'b-ok'}">📩 ${c.comp}</span>
+          <span class="badge ${c.avg>=80?'b-ok':c.avg>=60?'b-warn':'b-bad'}">${scLabel(c.avg)}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderHodAnalytics(){
+  const el=document.getElementById('hTab-analytics');
+  if(!pocReports.length){el.innerHTML='<div style="text-align:center;padding:22px;color:var(--muted);">No data yet.</div>';return;}
+  const tot=pocReports.length;
+  const avgSc=Math.round(pocReports.reduce((a,r)=>a+(r.score||0),0)/tot);
+  const allDef=pocReports.reduce((a,r)=>a+(r.defaulters?.length||0),0);
+  const rev=pocReports.filter(r=>r.hodReviewed).length;
+  const today=new Date().toISOString().split('T')[0];
+  const todayR=pocReports.filter(r=>r.date===today).length;
+  const ratRpts=pocReports.filter(r=>r.rating>0);
+  const avgRat=ratRpts.length?(ratRpts.reduce((a,r)=>a+r.rating,0)/ratRpts.length).toFixed(1):0;
+  const totOrd=pocReports.reduce((a,r)=>a+(r.orders||0),0);
+  el.innerHTML=`
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px;">
+      ${[
+        {icon:'📋',val:tot,     lbl:'Total Reports', bg:'#f3e8ff',c:'#4f1787'},
+        {icon:'📊',val:avgSc+'/100',lbl:'Avg POC Score',bg:'#fef3c7',c:'#d97706'},
+        {icon:'⚠️',val:allDef, lbl:'Total Defaulters',bg:'#fee2e2',c:'#dc2626'},
+        {icon:'✔️',val:rev,    lbl:'HOD Reviewed',   bg:'#d1fae5',c:'#059669'},
+        {icon:'📅',val:todayR, lbl:"Today's Reports", bg:'#dbeafe',c:'#2563eb'},
+        {icon:'⭐',val:avgRat, lbl:'Avg Rating',      bg:'#fef3c7',c:'#d97706'},
+      ].map(s=>`
+        <div style="background:${s.bg};border-radius:10px;padding:10px;text-align:center;">
+          <div style="font-size:17px;">${s.icon}</div>
+          <div style="font-size:19px;font-weight:900;color:${s.c};">${s.val}</div>
+          <div style="font-size:8.5px;color:var(--muted);font-weight:700;">${s.lbl}</div>
+        </div>`).join('')}
+    </div>
+    <div style="background:#f8fafc;border-radius:10px;padding:11px;border:1px solid var(--border);">
+      <div style="font-size:10px;font-weight:800;color:var(--pd);margin-bottom:4px;">📦 Total Orders Reported by POCs</div>
+      <div style="font-size:22px;font-weight:900;color:var(--primary);">${totOrd.toLocaleString()}</div>
+    </div>`;
+}
+
+// ══════════════════════════════════════
+//  POC MANAGEMENT TABLE
+// ══════════════════════════════════════
+function renderPocMgmt(){
+  const el=document.getElementById('hTab-pocmgmt');
+  const keys=['HOD','AUH','AAN','DXB','SHJ','FUJ','RAK','AJM'];
+  el.innerHTML=`
+    <!-- Add/Edit Form -->
+    <div style="background:#f3e8ff;border-radius:12px;padding:13px;border:1px solid #d8b4fe;margin-bottom:14px;">
+      <div style="font-size:10px;font-weight:800;color:var(--primary);margin-bottom:9px;">➕ ADD / EDIT POC</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+        <div class="fg" style="margin:0;"><label>Select POC</label>
+          <select id="mgmtKey">
+            ${keys.map(k=>`<option value="${k}">${k} — ${pocPins[k]?.name||k}</option>`).join('')}
+          </select>
+        </div>
+        <div class="fg" style="margin:0;"><label>Full Name</label><input type="text" id="mgmtName" placeholder="Full name"></div>
+        <div class="fg" style="margin:0;"><label>PIN Code</label><input type="text" id="mgmtPin" placeholder="e.g. 1234"></div>
+        <div class="fg" style="margin:0;"><label>WhatsApp No.</label><input type="text" id="mgmtWA" placeholder="+971xxxxxxxx"></div>
+        <div class="fg" style="margin:0;"><label>Role / Designation</label><input type="text" id="mgmtRole" placeholder="e.g. City POC"></div>
+        <div class="fg" style="margin:0;"><label>Upload Photo</label>
+          <input type="file" id="mgmtPhoto" accept="image/*"
+            style="border:1.5px solid var(--border);border-radius:8px;padding:4px;font-size:10px;background:#fff;">
+        </div>
+      </div>
+      <div style="display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="loadPocForm()">📂 Load Selected</button>
+        <button class="btn btn-sm btn-success" onclick="savePocMgmt()">💾 Save Changes</button>
+        <button class="btn btn-sm btn-danger" onclick="removePocPhoto()">🗑 Remove Photo</button>
+      </div>
+    </div>
+
+    <!-- POC Table -->
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Photo</th><th>Name</th><th>City / Role</th>
+          <th>PIN</th><th>WhatsApp</th><th>Action</th>
+        </tr></thead>
+        <tbody>
+          ${keys.map(k=>{
+            const p=pocPins[k]||{};
+            const ci=k==='HOD'?{name:'Head Office',col:'#ffcc00'}:(C_INFO[k]||{name:k,col:'#64748b'});
+            const avH=p.photo
+              ?`<img src="${p.photo}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
+              :(p.name||k).substring(0,2).toUpperCase();
+            return `<tr>
+              <td>
+                <div style="width:34px;height:34px;border-radius:50%;
+                  background:linear-gradient(135deg,${k==='HOD'?'#d97706,#f59e0b':'var(--primary),var(--pl)'});
+                  display:flex;align-items:center;justify-content:center;
+                  color:${k==='HOD'?'#1a0540':'#fff'};font-size:11px;font-weight:800;
+                  border:2px solid ${ci.col};overflow:hidden;flex-shrink:0;">${avH}</div>
+              </td>
+              <td><strong>${p.name||'—'}</strong></td>
+              <td>
+                <span class="badge ${k==='HOD'?'b-warn':'b-info'}">${k}</span><br>
+                <span style="font-size:9px;color:var(--muted);">${p.role||ci.name}</span>
+              </td>
+              <td>
+                <code style="background:#f1f5f9;padding:3px 8px;border-radius:6px;font-weight:800;font-size:11px;letter-spacing:1px;">${p.pin||'—'}</code>
+              </td>
+              <td>
+                ${p.wa
+                  ?`<a class="wa-link" href="https://wa.me/${(p.wa||'').replace(/\D/g,'')}" target="_blank">💬 ${p.wa}</a>`
+                  :`<span style="color:#94a3b8;font-size:10px;">Not set</span>`}
+              </td>
+              <td>
+                <button class="btn btn-sm btn-primary" onclick="quickEdit('${k}')">✏️ Edit</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function loadPocForm(){
+  const key=document.getElementById('mgmtKey').value;
+  const p=pocPins[key]||{};
+  document.getElementById('mgmtName').value=p.name||'';
+  document.getElementById('mgmtPin').value=p.pin||'';
+  document.getElementById('mgmtWA').value=p.wa||'';
+  document.getElementById('mgmtRole').value=p.role||'';
+  toast('📂 Loaded — '+key,'i');
+}
+
+function quickEdit(key){
+  document.getElementById('mgmtKey').value=key;
+  loadPocForm();
+  document.getElementById('mgmtName').scrollIntoView({behavior:'smooth'});
+  toast('✏️ Edit '+key+' — change fields then Save','i');
+}
+
+function savePocMgmt(){
+  const key=document.getElementById('mgmtKey').value;
+  const name=document.getElementById('mgmtName').value.trim();
+  const pin=document.getElementById('mgmtPin').value.trim();
+  const wa=document.getElementById('mgmtWA').value.trim();
+  const role=document.getElementById('mgmtRole').value.trim();
+  const fi=document.getElementById('mgmtPhoto');
+  if(!name||!pin){toast('⚠️ Name & PIN required!','w');return;}
+  const doSave=(photo)=>{
+    const ex=pocPins[key]||{};
+    pocPins[key]={...ex,name,pin,wa,role:role||ex.role||'',photo:photo||ex.photo||'',city:ex.city||key};
+    savePocPins();
+    renderPocMgmt();
+    buildGrid(); // refresh login grid
+    toast('✅ '+key+' saved!','s');
+  };
+  if(fi.files[0]){
+    const rd=new FileReader();
+    rd.onload=ev=>doSave(ev.target.result);
+    rd.readAsDataURL(fi.files[0]);
+  } else doSave(null);
+}
+
+function removePocPhoto(){
+  const key=document.getElementById('mgmtKey').value;
+  if(!confirm('Remove photo for '+key+'?'))return;
+  if(pocPins[key])pocPins[key].photo='';
+  savePocPins();renderPocMgmt();buildGrid();
+  toast('↩ Photo removed for '+key,'i');
+}
+
+// ══════════════════════════════════════
+//  REPORT DETAIL VIEW
+// ══════════════════════════════════════
+function viewReport(id){
+  const r=pocReports.find(x=>x.id===id);if(!r)return;
+  curId=id;
+  const sc=r.score||0;
+  const actRate=r.total?Math.round(r.active/r.total*100):0;
+  document.getElementById('dtTitle').textContent=`${r.city} — ${r.pocName}`;
+  document.getElementById('dtSub').textContent=`${r.date} • ${r.shift||''}`;
+  document.getElementById('dtBody').innerHTML=`
+    <div style="display:flex;align-items:center;gap:11px;background:#f3e8ff;border-radius:10px;padding:11px;border:1px solid #d8b4fe;margin-bottom:12px;">
+      <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--pl));display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;flex-shrink:0;">
+        ${r.pocName.split(' ').map(w=>w[0]).join('').substring(0,2)}
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:900;">${r.pocName}</div>
+        <div style="font-size:10px;color:var(--muted);">📍 ${C_INFO[r.city]?.name||r.city} • ${r.date}</div>
+        <div style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap;">
+          <span class="badge b-info">📤 ${new Date(r.submittedAt).toLocaleTimeString()}</span>
+          ${r.hodReviewed?'<span class="badge b-ok">✔ Reviewed</span>':'<span class="badge b-warn">⏳ Pending</span>'}
+        </div>
+      </div>
+      <div class="score-ring ${scClass(sc)}" style="width:54px;height:54px;">
+        <div class="sv" style="font-size:15px;">${sc}</div><div class="sl">/100</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px;">
+      ${[{l:'Total',v:r.total,bg:'#f3e8ff',c:'#4f1787'},{l:'Active',v:r.active,bg:'#d1fae5',c:'#059669'},
+         {l:'Vacation',v:r.vacation,bg:'#fef3c7',c:'#d97706'},{l:'Inactive',v:r.inactive,bg:'#fee2e2',c:'#dc2626'}]
+        .map(s=>`<div style="background:${s.bg};border-radius:8px;padding:9px;text-align:center;">
+          <div style="font-size:18px;font-weight:900;color:${s.c};">${s.v}</div>
+          <div style="font-size:8.5px;color:var(--muted);font-weight:700;">${s.l}</div></div>`).join('')}
+    </div>
+    <div style="margin-bottom:10px;">
+      <div style="font-size:9px;font-weight:700;color:var(--muted);margin-bottom:3px;">Active Rate: ${actRate}%</div>
+      <div class="prog-wrap" style="height:7px;">
+        <div class="prog-bar" style="width:${actRate}%;background:${actRate>=80?'linear-gradient(90deg,#059669,#10b981)':actRate>=60?'linear-gradient(90deg,#d97706,#f59e0b)':'linear-gradient(90deg,#dc2626,#ef4444)'};"></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px;">
+      ${[{l:'Orders',v:r.orders||0},{l:'Rating',v:(r.rating||0)+'/5'},{l:'Issues Fixed',v:r.issues||0},{l:'Complaints',v:r.complaints||0}]
+        .map(s=>`<div style="background:#f8fafc;border-radius:8px;padding:8px;border:1px solid var(--border);text-align:center;">
+          <div style="font-size:14px;font-weight:900;color:var(--primary);">${s.v}</div>
+          <div style="font-size:8.5px;color:var(--muted);font-weight:700;">${s.l}</div></div>`).join('')}
+    </div>
+    ${r.defaulters?.length?`
+    <div style="background:#fff5f5;border-radius:10px;border:1px solid #fca5a5;padding:10px;margin-bottom:9px;">
+      <div style="font-size:10px;font-weight:800;color:#dc2626;margin-bottom:6px;">⚠️ Defaulters (${r.defaulters.length})</div>
+      ${r.defaulters.map(d=>`
+        <div style="background:#fff;border:1px solid #fca5a5;border-radius:7px;padding:6px;margin-bottom:4px;display:flex;align-items:center;gap:7px;">
+          <span>⚠️</span>
+          <div style="flex:1;"><strong style="font-size:11px;">${d.name}${d.id?' ('+d.id+')':''}</strong>
+          <span class="badge b-bad" style="margin-left:5px;">${d.issue}</span>
+          ${d.note?`<div style="font-size:9px;color:var(--muted);">${d.note}</div>`:''}</div>
+        </div>`).join('')}
+    </div>`:`
+    <div style="background:#f0fdf4;border-radius:9px;border:1px solid #bbf7d0;padding:8px;margin-bottom:9px;text-align:center;font-weight:700;color:#059669;font-size:11px;">✅ No defaulters reported!</div>`}
+    ${r.notes?`
+    <div style="background:#f8fafc;border-radius:9px;border:1px solid var(--border);padding:9px;margin-bottom:7px;">
+      <div style="font-size:8.5px;font-weight:800;color:var(--muted);margin-bottom:4px;">📝 OPERATIONS NOTES</div>
+      <div style="font-size:11px;line-height:1.6;">${r.notes}</div>
+    </div>`:''}
+    ${r.bestRider?`
+    <div style="background:#fef9c3;border-radius:9px;border:1px solid #fcd34d;padding:9px;">
+      <div style="font-size:8.5px;font-weight:800;color:#d97706;">🏆 BEST RIDER TODAY</div>
+      <div style="font-size:12px;font-weight:700;margin-top:3px;">${r.bestRider}</div>
+    </div>`:''}`;
+  markReviewed(id,true);closeModal('mHod');openModal('mDetail');
+}
+
+function markReviewed(id,silent=false){
+  const r=pocReports.find(x=>x.id===id);if(!r)return;
+  r.hodReviewed=true;
+  localStorage.setItem('k_poc_rpts_v3',JSON.stringify(pocReports));
+  if(!silent)toast('✔ Marked as reviewed','s');
+}
+
+function delReport(id){
+  if(!confirm('Delete this report permanently?'))return;
+  pocReports=pocReports.filter(r=>r.id!==id);
+  localStorage.setItem('k_poc_rpts_v3',JSON.stringify(pocReports));
+  closeModal('mDetail');closeModal('mHod');
+  toast('🗑 Report deleted','i');
+}
+
+function dlReport(id){
+  const r=pocReports.find(x=>x.id===id);if(!r)return;
+  const ci=C_INFO[r.city]||{name:r.city};
+  const sc=r.score||0,actRate=r.total?Math.round(r.active/r.total*100):0;
+  const defLines=r.defaulters?.map((d,i)=>
+    `   ${i+1}. ${d.name}${d.id?' ('+d.id+')':''} — ${d.issue}${d.note?' | '+d.note:''}`
+  ).join('\n')||'   None ✅';
+  const txt=`
+╔══════════════════════════════════════════════╗
+║        KEETA FLEET — POC DAILY REPORT        ║
+║    SSE Al Ain Head Office | Waqar Rafiq      ║
+╚══════════════════════════════════════════════╝
+
+Date      : ${r.date}
+Shift     : ${r.shift||'N/A'}
+City      : ${ci.name} (${r.city})
+POC Name  : ${r.pocName}
+Submitted : ${new Date(r.submittedAt).toLocaleString()}
+HOD Review: ${r.hodReviewed?'✔ Reviewed':'⏳ Pending'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FLEET NUMBERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Total Riders : ${r.total}
+Active       : ${r.active} (${actRate}%)
+On Vacation  : ${r.vacation}
+Inactive/Off : ${r.inactive}
+
+Orders       : ${r.orders||0}
+Rating       : ${r.rating||0}/5.0
+Issues Fixed : ${r.issues||0}
+Complaints   : ${r.complaints||0}
+POC Score    : ${sc}/100 ${sc>=80?'(EXCELLENT)':sc>=60?'(AVERAGE)':'(POOR)'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DEFAULTER RIDERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${defLines}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OPERATIONS NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${r.notes||'No notes provided.'}
+${r.bestRider?'\nBest Rider Today: '+r.bestRider:''}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Generated by: Keeta Fleet Pro v4.2
+HOD: Waqar Rafiq | ⭐ SSE Al Ain Head Office
+`;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  a.download=`Keeta_${r.city}_${r.pocName.replace(/\s/g,'_')}_${r.date}.txt`;
+  a.click();
+  toast('📥 Report downloaded!','s');
+}
+
+function shareWA(id){
+  const r=pocReports.find(x=>x.id===id);if(!r)return;
+  const ci=C_INFO[r.city]||{name:r.city};
+  const sc=r.score||0,actRate=r.total?Math.round(r.active/r.total*100):0;
+  const defTxt=r.defaulters?.length
+    ?r.defaulters.map(d=>`  ⚠️ ${d.name}${d.id?' ('+d.id+')':''} — ${d.issue}`).join('\n')
+    :'  ✅ No defaulters today';
+  const msg=`🟡━━━━━━━━━━━━━━━━━━━━━━━🟡
+📊 *KEETA POC DAILY REPORT*
+🏢 SSE Al Ain Head Office
+🟡━━━━━━━━━━━━━━━━━━━━━━━🟡
+
+📅 *${r.date}* | ${r.shift||''}
+📍 *City:* ${ci.name} (${r.city})
+👔 *POC:* ${r.pocName}
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+📊 *FLEET STATUS*
+━━━━━━━━━━━━━━━━━━━━━━━━
+👥 Total: *${r.total}*
+✅ Active: *${r.active}* (${actRate}%)
+🌴 Vacation: *${r.vacation}*
+❌ Inactive: *${r.inactive}*
+
+📦 Orders: *${r.orders||0}*
+⭐ Rating: *${r.rating||0}/5.0*
+📩 Complaints: *${r.complaints||0}*
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️ *DEFAULTERS*
+━━━━━━━━━━━━━━━━━━━━━━━━
+${defTxt}
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+🏆 *POC SCORE: ${sc}/100*
+${sc>=80?'🟢 EXCELLENT':sc>=60?'🟡 AVERAGE':'🔴 POOR'}
+
+${r.notes?'📝 '+r.notes:''}
+━━━━━━━━━━━━━━━━━━━━━━━━
+👔 *Waqar Rafiq* | HOD
+⭐ Keeta SSE Al Ain HO
+🟡━━━━━━━━━━━━━━━━━━━━━━━🟡`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+  toast('💬 Opening WhatsApp...','s');
+}
+
+function dlAllReports(){
+  if(!pocReports.length){toast('No reports to download!','w');return;}
+  let txt='KEETA — ALL POC REPORTS EXPORT\n';
+  txt+='Generated: '+new Date().toLocaleString()+'\n';
+  txt+='HOD: Waqar Rafiq | SSE Al Ain HO\n\n';
+  pocReports.forEach((r,i)=>{
+    txt+=`${i+1}. ${r.city} | ${r.pocName} | ${r.date} | Score:${r.score||0}/100 | Defaulters:${r.defaulters?.length||0} | Orders:${r.orders||0}\n`;
+  });
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  a.download=`Keeta_All_Reports_${new Date().toISOString().split('T')[0]}.txt`;
+  a.click();
+  toast('📥 All reports downloaded!','s');
+}
+
+function clearAll(){
+  if(!confirm('⚠️ Delete ALL POC reports? This cannot be undone!'))return;
+  if(!confirm('Are you absolutely sure?'))return;
+  pocReports=[];
+  localStorage.setItem('k_poc_rpts_v3',JSON.stringify(pocReports));
+  toast('🗑 All reports cleared','i');
+}
+
+// ══════════════════════════════════════
+//  DAILY REPORT GENERATOR (Management)
+// ══════════════════════════════════════
+function generateReport(){
+  const cities=Object.keys(gData);
+  let total=0,active=0,vac=0,ina=0;
+  const cityLines=[];
+  cities.forEach(ct=>{
+    if(!gData[ct])return;
+    let ca=0,cv=0,ci2=0;
+    for(let i=1;i<gData[ct].length;i++){
+      const r=gData[ct][i];
+      if(!(r[1]||'').toString().trim())continue;
+      const st=(r[3]||'').toString().toUpperCase();
+      if(st==='ACTIVE')ca++;else if(st.includes('VACATION'))cv++;else ci2++;
+    }
+    const ctot=ca+cv+ci2;
+    total+=ctot;active+=ca;vac+=cv;ina+=ci2;
+    if(ctot>0){
+      const pct=Math.round(ca/ctot*100);
+      const bar='▓'.repeat(Math.round(pct/10))+'░'.repeat(10-Math.round(pct/10));
+      cityLines.push(`  ${ct.padEnd(4)} │ ✅${String(ca).padStart(3)} 🌴${String(cv).padStart(2)} ❌${String(ci2).padStart(2)} │ ${bar} ${pct}%`);
+    }
+  });
+  const pct=total?Math.round(active/total*100):0;
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  const timeStr=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  const perf=pct>=80?'🔥 EXCELLENT':pct>=65?'👍 GOOD':'⚠️ NEEDS ATTENTION';
+  const msg=`🟡━━━━━━━━━━━━━━━━━━━━━━━━━━━━🟡
+       📊 *KEETA DAILY REPORT*
+         🏢 SSE Al Ain Head Office
+🟡━━━━━━━━━━━━━━━━━━━━━━━━━━━━🟡
+
+📅 *${dateStr}*
+🕐 Generated: ${timeStr}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📌 *FLEET OVERVIEW SUMMARY*
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👥 Total Riders:    ${total}
+✅ Active:          ${active}  (${pct}%)
+🌴 On Vacation:     ${vac}
+❌ Inactive/Off:    ${ina}
+📊 Performance:    ${perf}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📍 *CITY-WISE BREAKDOWN*
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  CITY │ ✅Act 🌴Vac ❌Off │ Active Rate
+  ─────┼─────────────────┼────────────
+${cityLines.join('\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👔 *Prepared By:*
+🧑‍💼 Waqar Rafiq
+🏢 Head of Department
+⭐ Keeta SSE — Al Ain Head Office
+🟡━━━━━━━━━━━━━━━━━━━━━━━━━━━━🟡
+       ✅ *OFFICIAL KEETA REPORT*
+🟡━━━━━━━━━━━━━━━━━━━━━━━━━━━━🟡`;
+
+  document.getElementById('reportMsgBox').textContent=msg;
+  toast('✅ Report generated!','s');
+}
+
+function copyReport(){
+  const txt=document.getElementById('reportMsgBox').textContent;
+  if(txt.startsWith('Click')){toast('⚠️ Generate first!','w');return;}
+  navigator.clipboard.writeText(txt)
+    .then(()=>toast('✅ Copied to clipboard!','s'))
+    .catch(()=>{
+      const ta=document.createElement('textarea');
+      ta.value=txt;document.body.appendChild(ta);ta.select();
+      document.execCommand('copy');document.body.removeChild(ta);
+      toast('✅ Copied!','s');
+    });
+}
+
+function sendReportWA(){
+  const txt=document.getElementById('reportMsgBox').textContent;
+  if(txt.startsWith('Click')){generateReport();setTimeout(sendReportWA,700);return;}
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+  toast('💬 Opening WhatsApp...','s');
+}
+
+// ══════════════════════════════════════
+//  🚀 INIT ON PAGE LOAD
+// ══════════════════════════════════════
+window.onload=()=>{
+  buildGrid();
+};
+</script>
+</body>
+</html>
